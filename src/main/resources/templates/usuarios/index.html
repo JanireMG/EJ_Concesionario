@@ -1,42 +1,70 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <meta charset="UTF-8" />
+    <meta charset="UTF-8">
     <title>Usuarios</title>
-	<link rel="stylesheet" th:href="@{/styles/styles.css}">
+    <link rel="stylesheet" th:href="@{/styles/styles.css}">
 </head>
+
 <body>
-<h1>Usuarios (Administración)</h1>
 
-<p th:if="${success}" th:text="${success}" style="color:green"></p>
-<p th:if="${error}" th:text="${error}" style="color:red"></p>
+    <h1 class="titulo">Concesionario</h1>
 
-<table border="1">
-    <thead>
-    <tr>
-        <th>ID</th>
-        <th>Username</th>
-        <th>Role</th>
-        <th>Acciones</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="u : ${usuarios}">
-        <td th:text="${u.id}">1</td>
-        <td th:text="${u.username}">user</td>
-        <td th:text="${u.role}">USUARIO</td>
-        <td>
-            <a th:href="@{'/usuarios/' + ${u.id} + '/set/ADMIN'}">Hacer ADMIN</a>
-            |
-            <a th:href="@{'/usuarios/' + ${u.id} + '/set/USUARIO'}">Hacer USUARIO</a>
-            |
-            <a th:href="@{'/usuarios/' + ${u.id} + '/set/BLOQUEADO'}">Bloquear</a>
-            |
-            <a th:href="@{'/usuarios/' + ${u.id} + '/set/BANEADO'}">Banear</a>
-        </td>
-    </tr>
-    </tbody>
-</table>
+    <div class="login-container" style="width: 900px;">
+
+        <h1>Administración de Usuarios</h1>
+
+        <p th:if="${success}" th:text="${success}" class="success"></p>
+        <p th:if="${error}" th:text="${error}" class="error"></p>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Usuario</th>
+                    <th>Rol</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="u : ${usuarios}">
+                    <td th:text="${u.id}">1</td>
+                    <td th:text="${u.username}">usuario</td>
+                    <td th:text="${u.role}">USUARIO</td>
+
+                    <td>
+                        <a class="btn link"
+                           th:href="@{'/usuarios/' + ${u.id} + '/set/ADMIN'}">
+                            ADMIN
+                        </a>
+
+                        <a class="btn link"
+                           th:href="@{'/usuarios/' + ${u.id} + '/set/USUARIO'}">
+                            USUARIO
+                        </a>
+
+                        <a class="btn link"
+                           th:href="@{'/usuarios/' + ${u.id} + '/set/BLOQUEADO'}">
+                            BLOQUEAR
+                        </a>
+
+                        <a class="btn link"
+                           th:href="@{'/usuarios/' + ${u.id} + '/set/BANEADO'}">
+                            BANEAR
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="form-actions">
+            <a th:href="@{/home}" class="btn link">Volver al inicio</a>
+        </div>
+
+    </div>
 
 </body>
+
 </html>

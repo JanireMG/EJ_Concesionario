@@ -1,43 +1,73 @@
- 	<!DOCTYPE html>
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8" />
-    <title>Formulario Coche</title>
-	<link rel="stylesheet" th:href="@{/styles/styles.css}">
-</head>
-<body>
-<h1 th:text="${coche.id} == null ? 'Crear Coche' : 'Editar Coche'">Formulario Coche</h1>
 
-<form th:action="@{/coches/save}" th:object="${coche}" method="post">
-    <input type="hidden" th:field="*{id}" />
-    <div>
-        <label>Modelo:</label>
-        <input type="text" th:field="*{modelo}" />
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Coche</title>
+    <link rel="stylesheet" th:href="@{/styles/styles.css}">
+</head>
+
+<body>
+
+    <h1 class="titulo">Concesionario</h1>
+
+    <div class="login-container">
+
+        <h1 th:text="${coche.id} == null ? 'Crear Coche' : 'Editar Coche'">
+            Formulario Coche
+        </h1>
+
+        <form th:action="@{/coches/save}" th:object="${coche}" method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-row">
+                <label for="modelo">Modelo</label>
+                <input type="text" id="modelo" th:field="*{modelo}" required>
+            </div>
+
+            <div class="form-row">
+                <label for="matricula">Matrícula</label>
+                <input type="text" id="matricula" th:field="*{matricula}" required>
+            </div>
+
+            <div class="form-row">
+                <label for="potencia">Potencia (CV)</label>
+                <input type="number" id="potencia" th:field="*{potencia}" required>
+            </div>
+
+            <div class="form-row">
+                <label for="precio">Precio (€)</label>
+                <input type="number" id="precio" step="0.01" th:field="*{precio}" required>
+            </div>
+
+            <div class="form-row">
+                <label for="marca">Marca</label>
+
+                <select id="marca" th:field="*{marca.id}">
+                    <option value="">-- Seleccionar marca --</option>
+
+                    <option th:each="m : ${marcas}"
+                            th:value="${m.id}"
+                            th:text="${m.nombre}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn">
+                    Guardar
+                </button>
+
+                <a th:href="@{/coches}" class="btn link">
+                    Cancelar
+                </a>
+            </div>
+
+        </form>
+
     </div>
-    <div>
-        <label>Matrícula:</label>
-        <input type="text" th:field="*{matricula}" />
-    </div>
-    <div>
-        <label>Potencia:</label>
-        <input type="number" th:field="*{potencia}" />
-    </div>
-    <div>
-        <label>Precio:</label>
-        <input type="number" step="0.01" th:field="*{precio}" />
-    </div>
-    <div>
-        <label>Marca:</label>
-        <select th:field="*{marca.id}">
-            <option value="" th:text="'-- Seleccionar --'"></option>
-            <option th:each="m : ${marcas}" th:value="${m.id}" th:text="${m.nombre}" th:selected="${coche.marca != null} ? ${m.id} == ${coche.marca.id} : false"></option>
-        </select>
-    </div>
-    <div>
-        <button type="submit">Guardar</button>
-        <a th:href="@{/coches}">Cancelar</a>
-    </div>
-</form>
 
 </body>
+
 </html>

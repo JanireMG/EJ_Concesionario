@@ -1,24 +1,45 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8" />
-    <title>Formulario Marca</title>
-	<link rel="stylesheet" th:href="@{/styles/styles.css}">
-</head>
-<body>
-<h1 th:text="${marca.id} == null ? 'Crear Marca' : 'Editar Marca'">Formulario Marca</h1>
 
-<form th:action="@{/marcas/save}" th:object="${marca}" method="post">
-    <input type="hidden" th:field="*{id}" />
-    <div>
-        <label>Nombre:</label>
-        <input type="text" th:field="*{nombre}" />
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Marca</title>
+    <link rel="stylesheet" th:href="@{/styles/styles.css}">
+</head>
+
+<body>
+
+    <h1 class="titulo">Concesionario</h1>
+
+    <div class="login-container">
+
+        <h1 th:text="${marca.id} == null ? 'Crear Marca' : 'Editar Marca'">
+            Formulario Marca
+        </h1>
+
+        <form th:action="@{/marcas/save}" th:object="${marca}" method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-row">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" th:field="*{nombre}" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn">
+                    Guardar
+                </button>
+
+                <a th:href="@{/marcas}" class="btn link">
+                    Cancelar
+                </a>
+            </div>
+
+        </form>
+
     </div>
-    <div>
-        <button type="submit">Guardar</button>
-        <a th:href="@{/marcas}">Cancelar</a>
-    </div>
-</form>
 
 </body>
+
 </html>

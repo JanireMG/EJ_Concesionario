@@ -1,46 +1,70 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <meta charset="UTF-8" />
-    <title>Coches</title>
-	<link rel="stylesheet" th:href="@{/styles/styles.css}">
+<meta charset="UTF-8">
+<title>Coches</title>
+<link rel="stylesheet" th:href="@{/styles/styles.css}">
 </head>
+
 <body>
-<h1>Coches</h1>
 
-<p th:if="${success}" th:text="${success}" style="color:green"></p>
-<p th:if="${error}" th:text="${error}" style="color:red"></p>
+	<h1 class="titulo">Concesionario</h1>
 
-<a th:href="@{/coches/create}">Crear nuevo coche</a>
+	<div class="login-container">
 
-<table border="1">
-    <thead>
-    <tr>
-        <th>ID</th>
-        <th>Modelo</th>
-        <th>Matrícula</th>
-        <th>Potencia</th>
-        <th>Precio</th>
-        <th>Marca</th>
-        <th>Acciones</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="coche : ${coches}">
-        <td th:text="${coche.id}">1</td>
-        <td th:text="${coche.modelo}">Modelo</td>
-        <td th:text="${coche.matricula}">XXX</td>
-        <td th:text="${coche.potencia}">100</td>
-        <td th:text="${coche.precio}">10000.0</td>
-        <td th:text="${coche.marca != null ? coche.marca.nombre : '-'}">Marca</td>
-        <td>
-            <a th:href="@{'/coches/' + ${coche.id} + '/edit'}">Editar</a>
-            |
-            <a th:href="@{'/coches/' + ${coche.id} + '/delete'}" onclick="return confirm('Eliminar?');">Eliminar</a>
-        </td>
-    </tr>
-    </tbody>
-</table>
+		<h1>Gestión de Coches</h1>
+
+		<p th:if="${success}" th:text="${success}" class="success"></p>
+		<p th:if="${error}" th:text="${error}" class="error"></p>
+
+		<div class="form-actions">
+			<a class="btn" th:href="@{/coches/create}"> ➕ Nuevo coche </a>
+		</div>
+
+		<table class="data-table">
+
+			<thead>
+				<tr>
+					<th>ID</th>
+					<th>Modelo</th>
+					<th>Matrícula</th>
+					<th>Potencia</th>
+					<th>Precio (€)</th>
+					<th>Marca</th>
+					<th style="width: 180px;">Acciones</th>
+				</tr>
+			</thead>
+
+			<tbody>
+
+				<tr th:each="coche : ${coches}">
+
+					<td th:text="${coche.id}">1</td>
+					<td th:text="${coche.modelo}">A3</td>
+					<td th:text="${coche.matricula}">1234ABC</td>
+					<td th:text="${coche.potencia}">150</td>
+					<td th:text="${coche.precio}">25000</td>
+					<td th:text="${coche.marca != null ? coche.marca.nombre : '-'}">Audi</td>
+
+					<td><a class="btn link"
+						th:href="@{'/coches/' + ${coche.id} + '/edit'}"> Editar </a> <a
+						class="btn link" th:href="@{'/coches/' + ${coche.id} + '/delete'}"
+						onclick="return confirm('¿Seguro que deseas eliminar este coche?');">
+							Eliminar </a></td>
+
+				</tr>
+
+			</tbody>
+
+		</table>
+
+		<div class="form-actions">
+			<a class="btn link" th:href="@{/home}"> ← Volver al inicio </a>
+		</div>
+
+	</div>
 
 </body>
+
 </html>

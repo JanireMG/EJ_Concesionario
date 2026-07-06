@@ -1,38 +1,64 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <meta charset="UTF-8" />
+    <meta charset="UTF-8">
     <title>Marcas</title>
-	<link rel="stylesheet" th:href="@{/styles/styles.css}">
+    <link rel="stylesheet" th:href="@{/styles/styles.css}">
 </head>
+
 <body>
-<h1>Marcas</h1>
 
-<p th:if="${success}" th:text="${success}" class="success"></p>
-<p th:if="${error}" th:text="${error}" class="error"></p>
+    <h1 class="titulo">Concesionario</h1>
 
-<a th:href="@{/marcas/create}">Crear nueva marca</a>
+    <div class="login-container">
 
-<table border="1">
-    <thead>
-    <tr>
-        <th>ID</th>
-        <th>Nombre</th>
-        <th>Acciones</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="marca : ${marcas}">
-        <td th:text="${marca.id}">1</td>
-        <td th:text="${marca.nombre}">Nombre</td>
-        <td>
-            <a th:href="@{'/marcas/' + ${marca.id} + '/edit'}">Editar</a>
-            |
-            <a th:href="@{'/marcas/' + ${marca.id} + '/delete'}" onclick="return confirm('Eliminar?');">Eliminar</a>
-        </td>
-    </tr>
-    </tbody>
-</table>
+        <h1>Gestión de Marcas</h1>
+
+        <p th:if="${success}" th:text="${success}" class="success"></p>
+        <p th:if="${error}" th:text="${error}" class="error"></p>
+
+        <div class="form-actions">
+            <a class="btn" th:href="@{/marcas/create}">➕ Nueva marca</a>
+        </div>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th style="width:220px;">Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="marca : ${marcas}">
+                    <td th:text="${marca.id}">1</td>
+                    <td th:text="${marca.nombre}">Toyota</td>
+                    <td>
+                        <a class="btn link"
+                           th:href="@{'/marcas/' + ${marca.id} + '/edit'}">
+                            Editar
+                        </a>
+
+                        <a class="btn link"
+                           th:href="@{'/marcas/' + ${marca.id} + '/delete'}"
+                           onclick="return confirm('¿Seguro que deseas eliminar esta marca?');">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="form-actions">
+            <a class="btn link" th:href="@{/home}">
+                ← Volver al inicio
+            </a>
+        </div>
+
+    </div>
 
 </body>
+
 </html>
