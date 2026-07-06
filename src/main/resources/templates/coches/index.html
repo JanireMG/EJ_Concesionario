@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Coches</title>
+</head>
+<body>
+<h1>Coches</h1>
+
+<p th:if="${success}" th:text="${success}" style="color:green"></p>
+<p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+<a th:href="@{/coches/create}">Crear nuevo coche</a>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Modelo</th>
+        <th>Matrícula</th>
+        <th>Potencia</th>
+        <th>Precio</th>
+        <th>Marca</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="coche : ${coches}">
+        <td th:text="${coche.id}">1</td>
+        <td th:text="${coche.modelo}">Modelo</td>
+        <td th:text="${coche.matricula}">XXX</td>
+        <td th:text="${coche.potencia}">100</td>
+        <td th:text="${coche.precio}">10000.0</td>
+        <td th:text="${coche.marca != null ? coche.marca.nombre : '-'}">Marca</td>
+        <td>
+            <a th:href="@{'/coches/' + ${coche.id} + '/edit'}">Editar</a>
+            |
+            <a th:href="@{'/coches/' + ${coche.id} + '/delete'}" onclick="return confirm('Eliminar?');">Eliminar</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
