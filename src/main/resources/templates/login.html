@@ -1,28 +1,36 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <meta charset="UTF-8" />
-    <title>Login</title>
+	<meta charset="UTF-8" />
+	<title>Login</title>
 </head>
+
 <body>
-<h1>Login</h1>
+	<h1>Login</h1>
 
-<p th:if="${success}" th:text="${success}" style="color:green"></p>
-<p th:if="${error}" th:text="${error}" style="color:red"></p>
+	<p th:if="${success}" th:text="${success}" style="color:green"></p>
+	<p th:if="${error}" th:text="${error}" style="color:red"></p>
 
-<form th:action="@{/login}" th:object="${usuario}" method="post">
-    <div>
-        <label>Usuario:</label>
-        <input type="text" th:field="*{username}" />
-    </div>
-    <div>
-        <label>Contraseña:</label>
-        <input type="password" th:field="*{password}" />
-    </div>
-    <div>
-        <button type="submit">Entrar</button>
-    </div>
-</form>
+	<form th:action="@{/login}" th:object="${usuario}" method="post">
+		<div>
+			<label>Usuario:</label>
+			<input type="text" th:field="*{username}" />
+		</div>
+		<div>
+			<label>Contraseña:</label>
+			<input type="password" th:field="*{password}" />
+		</div>
+		<div>
+			<button type="submit">Entrar</button>
+		</div>
+
+		<div>
+			<span>¿No tienes cuenta?</span>
+			<a th:href="@{/register}">Regístrate</a>
+		</div>
+	</form>
 
 </body>
+
 </html>

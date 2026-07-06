@@ -67,4 +67,37 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
+
+    @PostMapping("/register")
+    @Operation(summary = "Registrar nuevo usuario", description = "Crea un nuevo usuario con rol por defecto USUARIO")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "201", description = "Usuario creado exitosamente"),
+        @ApiResponse(responseCode = "400", description = "Datos inválidos o usuario ya existe"),
+        @ApiResponse(responseCode = "500", description = "Error interno del servidor")
+    })
+    public ResponseEntity<?> register(@RequestBody Map<String, String> body) {
+        try {
+            String username = body.get("username");
+            String password = body.get("password");
+            if (username == null || username.isBlank() || password == null || password.isBlank()) {
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("username and password required");
+            }
+
+            if (usuarioServ.findByUsername(username) != null) {
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("username already exists");
+            }
+
+            Usuario u = new Usuario();
+            u.setUsername(username);
+            u.setPassword(password); 
+            u.setRole("USUARIO"); 
+
+            Usuario saved = usuarioServ.save(u);
+            saved.setPassword(null);
+            return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
 }

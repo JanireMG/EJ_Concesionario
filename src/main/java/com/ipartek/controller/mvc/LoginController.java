@@ -1,7 +1,5 @@
 package com.ipartek.controller.mvc;
 
-import jakarta.servlet.http.HttpSession;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -14,17 +12,18 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.ipartek.model.Usuario;
 import com.ipartek.service.UsuarioService;
 
+import jakarta.servlet.http.HttpSession;
+
 @Controller
 public class LoginController {
 
 	@Autowired
 	private UsuarioService usuarioServ;
 
-	// Root -> show login
 	@GetMapping({"/", "/login"})
 	public String loginForm(Model model) {
 		model.addAttribute("usuario", new Usuario());
-		return "login"; // templates/login.html
+		return "login"; 
 	}
 
 	@PostMapping("/login")
@@ -39,10 +38,10 @@ public class LoginController {
 				ra.addFlashAttribute("error", "Credenciales inválidas");
 				return "redirect:/login";
 			}
-			// store user in session (without password)
+
 			u.setPassword(null);
 			session.setAttribute("usuario", u);
-			return "redirect:/marcas"; // default landing
+			return "redirect:/marcas"; 
 		} catch (Exception e) {
 			e.printStackTrace();
 			ra.addFlashAttribute("error", "Error al validar el login");
@@ -55,6 +54,34 @@ public class LoginController {
 		session.invalidate();
 		ra.addFlashAttribute("success", "Sesión cerrada");
 		return "redirect:/login";
+	}
+
+	@GetMapping("/register")
+	public String registerForm(Model model) {
+		model.addAttribute("usuario", new Usuario());
+		return "register"; 
+	}
+
+	@PostMapping("/register")
+	public String register(@ModelAttribute Usuario usuario, RedirectAttributes ra) {
+		try {
+			if (usuario == null || usuario.getUsername() == null || usuario.getPassword() == null) {
+				ra.addFlashAttribute("error", "Usuario y contraseña obligatorios");
+				return "redirect:/register";
+			}
+			if (usuarioServ.findByUsername(usuario.getUsername()) != null) {
+				ra.addFlashAttribute("error", "El nombre de usuario ya existe");
+				return "redirect:/register";
+			}
+			usuario.setRole("USUARIO");
+			usuarioServ.save(usuario);
+			ra.addFlashAttribute("success", "Usuario registrado correctamente. Inicia sesión.");
+			return "redirect:/login";
+		} catch (Exception e) {
+			e.printStackTrace();
+			ra.addFlashAttribute("error", "Error al registrar el usuario");
+			return "redirect:/register";
+		}
 	}
 
 }

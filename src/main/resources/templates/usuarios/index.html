@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Usuarios</title>
+</head>
+<body>
+<h1>Usuarios (Administración)</h1>
+
+<p th:if="${success}" th:text="${success}" style="color:green"></p>
+<p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Role</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="u : ${usuarios}">
+        <td th:text="${u.id}">1</td>
+        <td th:text="${u.username}">user</td>
+        <td th:text="${u.role}">USUARIO</td>
+        <td>
+            <a th:href="@{'/usuarios/' + ${u.id} + '/set/ADMIN'}">Hacer ADMIN</a>
+            |
+            <a th:href="@{'/usuarios/' + ${u.id} + '/set/USUARIO'}">Hacer USUARIO</a>
+            |
+            <a th:href="@{'/usuarios/' + ${u.id} + '/set/BLOQUEADO'}">Bloquear</a>
+            |
+            <a th:href="@{'/usuarios/' + ${u.id} + '/set/BANEADO'}">Banear</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

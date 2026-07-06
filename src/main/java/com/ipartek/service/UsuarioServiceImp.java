@@ -1,5 +1,6 @@
 package com.ipartek.service;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,9 +26,23 @@ public class UsuarioServiceImp implements UsuarioService {
     }
 
     @Override
+    public List<Usuario> findAll() {
+        return usuarioRepo.findAll();
+    }
+
+    @Override
+    public Usuario findById(Long id) {
+        return usuarioRepo.findById(id).orElse(null);
+    }
+
+    @Override
     public Usuario validateCredentials(String username, String password) {
         Usuario u = findByUsername(username);
         if (u != null && passwordEncoder.matches(password, u.getPassword())) {
+            // No permitir login si está BLOQUEADO o BANEADO
+            if ("BLOQUEADO".equalsIgnoreCase(u.getRole()) || "BANEADO".equalsIgnoreCase(u.getRole())) {
+                return null;
+            }
             return u;
         }
         return null;
@@ -35,10 +50,11 @@ public class UsuarioServiceImp implements UsuarioService {
 
     @Override
     public Usuario save(Usuario usuario) {
-        // Encriptar la contraseña si es una contraseña en texto plano
         if (usuario.getPassword() != null && !usuario.getPassword().startsWith("$2a$")) {
             usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
         }
         return usuarioRepo.save(usuario);
     }
+
+    
 }

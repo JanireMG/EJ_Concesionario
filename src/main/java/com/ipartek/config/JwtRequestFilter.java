@@ -26,16 +26,19 @@ public class JwtRequestFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getServletPath();
-        return path.startsWith("/swagger-ui") ||
+        // Solo aplicar filtro JWT a rutas /api/v1/** (excepto /api/v1/auth)
+        // Las rutas MVC se manejan con sesión, no JWT
+        return !path.startsWith("/api/v1") ||
+               path.startsWith("/api/v1/auth") ||
+               path.startsWith("/swagger-ui") ||
                path.startsWith("/v3/api-docs") ||
                path.startsWith("/api-docs") ||
                path.startsWith("/swagger-resources") ||
                path.startsWith("/webjars") ||
-               path.startsWith("/api/auth") ||
-               
-               path.startsWith("/api/v1/usuarios/nombre") ||
-               
-               path.equals("/api/v1/usuarios/validar") ;
+               path.equals("/") ||
+               path.equals("/login") ||
+               path.equals("/register") ||
+               path.equals("/logout");
 
     }
    
@@ -62,16 +65,8 @@ public class JwtRequestFilter extends OncePerRequestFilter {
                 response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                 return;
             }
-        } else {
-            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            return;
         }
 
-        try {
-			chain.doFilter(request, response); //le puse trycatch
-		} catch (java.io.IOException | ServletException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+        chain.doFilter(request, response);
     }
 }
