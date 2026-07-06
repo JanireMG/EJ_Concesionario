@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8" />
     <title>Marcas</title>
+	<link rel="stylesheet" th:href="@{/styles/styles.css}">
 </head>
 <body>
 <h1>Marcas</h1>
 
-<p th:if="${success}" th:text="${success}" style="color:green"></p>
-<p th:if="${error}" th:text="${error}" style="color:red"></p>
+<p th:if="${success}" th:text="${success}" class="success"></p>
+<p th:if="${error}" th:text="${error}" class="error"></p>
 
 <a th:href="@{/marcas/create}">Crear nueva marca</a>
 
