@@ -39,7 +39,6 @@ public class UsuarioServiceImp implements UsuarioService {
     public Usuario validateCredentials(String username, String password) {
         Usuario u = findByUsername(username);
         if (u != null && passwordEncoder.matches(password, u.getPassword())) {
-            // No permitir login si está BLOQUEADO o BANEADO
             if ("BLOQUEADO".equalsIgnoreCase(u.getRole()) || "BANEADO".equalsIgnoreCase(u.getRole())) {
                 return null;
             }

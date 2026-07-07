@@ -18,6 +18,26 @@ public class CocheServiceImp implements CocheService {
 	public List<Coche> findAll() {
 		return cocheRepo.findAll();
 	}
+
+	@Override
+	public List<Coche> findAllOrderByPrecioAsc() {
+		return cocheRepo.findAllByOrderByPrecioAsc();
+	}
+
+	@Override
+	public List<Coche> findByModeloContainingIgnoreCase(String modelo) {
+		return cocheRepo.findByModeloContainingIgnoreCase(modelo);
+	}
+
+	@Override
+	public List<Coche> findByMatriculaContainingIgnoreCase(String matricula) {
+		return cocheRepo.findByMatriculaContainingIgnoreCase(matricula);
+	}
+
+	@Override
+	public List<Coche> findByMarcaNombreContainingIgnoreCase(String nombre) {
+		return cocheRepo.findByMarcaNombreContainingIgnoreCase(nombre);
+	}
 	
 	@Override
 	public Coche findById(Long id) {

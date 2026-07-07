@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -64,6 +65,21 @@ public class MarcaRestController {
                 return ResponseEntity.ok(marca);
             }
             return ResponseEntity.notFound().build();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    @GetMapping("/buscar")
+    @Operation(summary = "Buscar marcas", description = "Buscar marcas por nombre. Parámetro opcional: nombre")
+    public ResponseEntity<List<Marca>> buscar(@RequestParam(required = false) String nombre) {
+        try {
+            if (nombre == null || nombre.isBlank()) {
+                return ResponseEntity.ok(marcaServ.findAll());
+            }
+            List<Marca> marcas = marcaServ.findByNombreContainingIgnoreCase(nombre);
+            return ResponseEntity.ok(marcas);
         } catch (Exception e) {
             e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();

@@ -18,9 +18,22 @@
 		<p th:if="${success}" th:text="${success}" class="success"></p>
 		<p th:if="${error}" th:text="${error}" class="error"></p>
 
-		<div class="form-actions">
+		<div class="form-actions" th:if="${session.usuario != null and #strings.equalsIgnoreCase(session.usuario.role,'ADMIN')}">
 			<a class="btn" th:href="@{/coches/create}"> ➕ Nuevo coche </a>
 		</div>
+
+		<form method="get" th:action="@{/coches}" style="margin:12px 0; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+			<input type="text" name="modelo" placeholder="Modelo" th:value="${q_modelo}" />
+			<input type="text" name="matricula" placeholder="Matrícula" th:value="${q_matricula}" />
+			<input type="text" name="marca" placeholder="Marca" th:value="${q_marca}" />
+			<select name="sort">
+				<option th:selected="${q_sort} == null" value="">Sin ordenar</option>
+				<option th:selected="${q_sort} == 'asc'" value="asc">Precio: menor → mayor</option>
+				<option th:selected="${q_sort} == 'desc'" value="desc">Precio: mayor → menor</option>
+			</select>
+			<button class="btn" type="submit">Buscar</button>
+			<a class="btn link" th:href="@{/coches}">Limpiar</a>
+		</form>
 
 		<table class="data-table">
 
@@ -29,7 +42,7 @@
 					<th>ID</th>
 					<th>Modelo</th>
 					<th>Matrícula</th>
-					<th>Potencia</th>
+					<th>Potencia (CV)</th>
 					<th>Precio (€)</th>
 					<th>Marca</th>
 					<th style="width: 180px;">Acciones</th>
@@ -43,15 +56,17 @@
 					<td th:text="${coche.id}">1</td>
 					<td th:text="${coche.modelo}">A3</td>
 					<td th:text="${coche.matricula}">1234ABC</td>
-					<td th:text="${coche.potencia}">150</td>
-					<td th:text="${coche.precio}">25000</td>
+					<td th:text="${coche.potencia} + ' CV'">150</td>
+					<td th:text="${coche.precio} + ' €'">25000</td>
 					<td th:text="${coche.marca != null ? coche.marca.nombre : '-'}">Audi</td>
 
-					<td><a class="btn link"
-						th:href="@{'/coches/' + ${coche.id} + '/edit'}"> Editar </a> <a
-						class="btn link" th:href="@{'/coches/' + ${coche.id} + '/delete'}"
-						onclick="return confirm('¿Seguro que deseas eliminar este coche?');">
-							Eliminar </a></td>
+								<td>
+									<span th:if="${session.usuario != null and #strings.equalsIgnoreCase(session.usuario.role,'ADMIN')}">
+										<a class="btn link" th:href="@{'/coches/' + ${coche.id} + '/edit'}"> Editar </a>
+										<a class="btn link" th:href="@{'/coches/' + ${coche.id} + '/delete'}" onclick="return confirm('¿Seguro que deseas eliminar este coche?');">Eliminar</a>
+									</span>
+									<span th:if="${session.usuario == null or !#strings.equalsIgnoreCase(session.usuario.role,'ADMIN')}">No autorizado</span>
+								</td>
 
 				</tr>
 
@@ -60,7 +75,7 @@
 		</table>
 
 		<div class="form-actions">
-			<a class="btn link" th:href="@{/home}"> ← Volver al inicio </a>
+			<a class="btn link" th:href="@{/home}"> Volver al inicio </a>
 		</div>
 
 	</div>

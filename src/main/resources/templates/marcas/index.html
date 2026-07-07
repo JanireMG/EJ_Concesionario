@@ -18,9 +18,15 @@
         <p th:if="${success}" th:text="${success}" class="success"></p>
         <p th:if="${error}" th:text="${error}" class="error"></p>
 
-        <div class="form-actions">
+        <div class="form-actions" th:if="${session.usuario != null and #strings.equalsIgnoreCase(session.usuario.role,'ADMIN')}">
             <a class="btn" th:href="@{/marcas/create}">➕ Nueva marca</a>
         </div>
+
+        <form method="get" th:action="@{/marcas}" style="margin:12px 0; display:flex; gap:8px; align-items:center;">
+          <input type="text" name="nombre" placeholder="Buscar por nombre" th:value="${q_nombre}" />
+          <button class="btn" type="submit">Buscar</button>
+          <a class="btn link" th:href="@{/marcas}">Limpiar</a>
+        </form>
 
         <table class="data-table">
             <thead>
@@ -36,16 +42,11 @@
                     <td th:text="${marca.id}">1</td>
                     <td th:text="${marca.nombre}">Toyota</td>
                     <td>
-                        <a class="btn link"
-                           th:href="@{'/marcas/' + ${marca.id} + '/edit'}">
-                            Editar
-                        </a>
-
-                        <a class="btn link"
-                           th:href="@{'/marcas/' + ${marca.id} + '/delete'}"
-                           onclick="return confirm('¿Seguro que deseas eliminar esta marca?');">
-                            Eliminar
-                        </a>
+                        <span th:if="${session.usuario != null and #strings.equalsIgnoreCase(session.usuario.role,'ADMIN')}">
+                            <a class="btn link" th:href="@{'/marcas/' + ${marca.id} + '/edit'}">Editar</a>
+                            <a class="btn link" th:href="@{'/marcas/' + ${marca.id} + '/delete'}" onclick="return confirm('¿Seguro que deseas eliminar esta marca?');">Eliminar</a>
+                        </span>
+                        <span th:if="${session.usuario == null or !#strings.equalsIgnoreCase(session.usuario.role,'ADMIN')}">No autorizado</span>
                     </td>
                 </tr>
             </tbody>
@@ -53,7 +54,7 @@
 
         <div class="form-actions">
             <a class="btn link" th:href="@{/home}">
-                ← Volver al inicio
+                Volver al inicio
             </a>
         </div>
 

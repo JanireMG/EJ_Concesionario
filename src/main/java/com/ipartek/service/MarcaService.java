@@ -9,6 +9,8 @@ public interface MarcaService {
 	
 	Marca findById(Long id);
 	Marca save(Marca marca);
+
+	List<Marca> findByNombreContainingIgnoreCase(String nombre);
 	
 	void deleteById(Long id);
 

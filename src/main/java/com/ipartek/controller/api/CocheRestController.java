@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -60,15 +61,57 @@ public class CocheRestController {
 	    public ResponseEntity<Coche> obtenerPorId(@PathVariable Long id) {
 	        try {
 	            Coche coche = cocheServ.findById(id);
-	            if (coche != null) {
-	                return ResponseEntity.ok(coche);
-	            }
-	            return ResponseEntity.notFound().build();
+							if (coche != null) {
+								return ResponseEntity.ok(coche);
+							}
+							return ResponseEntity.notFound().build();
 	        } catch (Exception e) {
 	            e.printStackTrace();
 	            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
 	        }
 	    }
+
+					@GetMapping("/ordenados")
+					@Operation(summary = "Obtener coches ordenados por precio (asc)", description = "Recupera todos los coches ordenados por precio de menor a mayor")
+					public ResponseEntity<List<Coche>> obtenerOrdenadosPorPrecio() {
+						try {
+							List<Coche> coches = cocheServ.findAllOrderByPrecioAsc();
+							return ResponseEntity.ok(coches);
+						} catch (Exception e) {
+							e.printStackTrace();
+							return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+						}
+					}
+
+					@GetMapping("/buscar")
+					@Operation(summary = "Buscar coches", description = "Buscar coches por modelo, matricula o nombre de marca. Parámetros opcionales: modelo, matricula, marca")
+					public ResponseEntity<List<Coche>> buscar(
+							@RequestParam(required = false) String modelo,
+							@RequestParam(required = false) String matricula,
+							@RequestParam(required = false, name = "marca") String nombreMarca) {
+						try {
+							if ((modelo == null || modelo.isBlank()) && (matricula == null || matricula.isBlank())
+									&& (nombreMarca == null || nombreMarca.isBlank())) {
+								return ResponseEntity.ok(cocheServ.findAll());
+							}
+
+							java.util.Set<Coche> resultados = new java.util.LinkedHashSet<>();
+							if (modelo != null && !modelo.isBlank()) {
+								resultados.addAll(cocheServ.findByModeloContainingIgnoreCase(modelo));
+							}
+							if (matricula != null && !matricula.isBlank()) {
+								resultados.addAll(cocheServ.findByMatriculaContainingIgnoreCase(matricula));
+							}
+							if (nombreMarca != null && !nombreMarca.isBlank()) {
+								resultados.addAll(cocheServ.findByMarcaNombreContainingIgnoreCase(nombreMarca));
+							}
+
+							return ResponseEntity.ok(new java.util.ArrayList<>(resultados));
+						} catch (Exception e) {
+							e.printStackTrace();
+							return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+						}
+					}
 
 	    @PostMapping("/")
 	    @Operation(summary = "Insertar nuevo coche", description = "Crea un nuevo coche en el sistema")

@@ -3,6 +3,7 @@ package com.ipartek.config;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -18,6 +19,7 @@ import com.ipartek.model.Usuario;
 import com.ipartek.service.UsuarioService;
 
 @Configuration
+@EnableMethodSecurity
 public class SecurityConfig {
 
 	@Autowired
@@ -39,18 +41,31 @@ public class SecurityConfig {
 	@Bean
 	public SecurityFilterChain webSecurity(HttpSecurity http) throws Exception {
 
-	    http
-	        .authenticationProvider(authenticationProvider(null))
-	        .csrf(csrf -> csrf.disable())
-	        .authorizeHttpRequests(auth -> auth
-	            .requestMatchers("/", "/login", "/register").permitAll()
-	            .anyRequest().authenticated()
-	        )
-	        .formLogin(form -> form
-	            .loginPage("/login")
-	            .defaultSuccessUrl("/marcas", true)
-	            .permitAll()
-	        )
+		http
+		.authenticationProvider(authenticationProvider(null))
+		.csrf(csrf -> csrf.disable())
+		// Allow static resources and public pages; protect backup endpoints for ADMIN
+		.authorizeHttpRequests(auth -> auth
+			.requestMatchers(
+				"/",
+				"/login",
+				"/register",
+				"/styles/**",
+				"/img/**",
+				"/images/**",
+				"/js/**",
+				"/webjars/**",
+				"/favicon.ico"
+			).permitAll()
+			.requestMatchers("/backup/**").hasRole("ADMIN")
+			.anyRequest().authenticated()
+		)
+						.exceptionHandling(ex -> ex.accessDeniedPage("/403"))
+						.formLogin(form -> form
+							.loginPage("/login")
+							.loginProcessingUrl("/perform_login")
+							.permitAll()
+						)
 	        .logout(logout -> logout.logoutSuccessUrl("/login?logout"));
 
 	    return http.build();

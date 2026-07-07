@@ -21,21 +21,40 @@ public class MarcaController {
     private MarcaService marcaServ;
 
     @GetMapping({"", "/"})
-    public String index(Model model) {
-        model.addAttribute("marcas", marcaServ.findAll());
+    public String index(Model model,
+                        @org.springframework.web.bind.annotation.RequestParam(required = false) String nombre) {
+
+        if (nombre == null || nombre.isBlank()) {
+            model.addAttribute("marcas", marcaServ.findAll());
+        } else {
+            model.addAttribute("marcas", marcaServ.findByNombreContainingIgnoreCase(nombre));
+        }
+
+        model.addAttribute("q_nombre", nombre);
         return "marcas/index";
     }
 
     @GetMapping("/create")
-    public String createForm(Model model) {
+    public String createForm(Model model, jakarta.servlet.http.HttpSession session, RedirectAttributes ra) {
+        Object u = session.getAttribute("usuario");
+        if (u == null || !(u instanceof com.ipartek.model.Usuario) || !"ADMIN".equalsIgnoreCase(((com.ipartek.model.Usuario) u).getRole())) {
+            ra.addFlashAttribute("error", "No tienes permisos para crear marcas");
+            return "redirect:/marcas";
+        }
         model.addAttribute("marca", new Marca());
         return "marcas/form";
     }
 
     @PostMapping("/save")
-    public String save(@ModelAttribute Marca marca, RedirectAttributes ra) {
+    public String save(@ModelAttribute Marca marca, RedirectAttributes ra, jakarta.servlet.http.HttpSession session) {
 
         try {
+            Object u = session.getAttribute("usuario");
+            if (u == null || !(u instanceof com.ipartek.model.Usuario) || !"ADMIN".equalsIgnoreCase(((com.ipartek.model.Usuario) u).getRole())) {
+                ra.addFlashAttribute("error", "No tienes permisos para guardar marcas");
+                return "redirect:/marcas";
+            }
+
             if (marca == null || marca.getNombre() == null || marca.getNombre().isBlank()) {
                 ra.addFlashAttribute("error", "El nombre de la marca es obligatorio");
                 return "redirect:/marcas/create";
@@ -54,7 +73,13 @@ public class MarcaController {
     }
 
     @GetMapping("/{id}/edit")
-    public String edit(@PathVariable Long id, Model model, RedirectAttributes ra) {
+    public String edit(@PathVariable Long id, Model model, RedirectAttributes ra, jakarta.servlet.http.HttpSession session) {
+
+        Object u = session.getAttribute("usuario");
+        if (u == null || !(u instanceof com.ipartek.model.Usuario) || !"ADMIN".equalsIgnoreCase(((com.ipartek.model.Usuario) u).getRole())) {
+            ra.addFlashAttribute("error", "No tienes permisos para editar marcas");
+            return "redirect:/marcas";
+        }
 
         Marca marca = marcaServ.findById(id);
 
@@ -68,9 +93,15 @@ public class MarcaController {
     }
 
     @GetMapping("/{id}/delete")
-    public String delete(@PathVariable Long id, RedirectAttributes ra) {
+    public String delete(@PathVariable Long id, RedirectAttributes ra, jakarta.servlet.http.HttpSession session) {
 
         try {
+            Object u = session.getAttribute("usuario");
+            if (u == null || !(u instanceof com.ipartek.model.Usuario) || !"ADMIN".equalsIgnoreCase(((com.ipartek.model.Usuario) u).getRole())) {
+                ra.addFlashAttribute("error", "No tienes permisos para eliminar marcas");
+                return "redirect:/marcas";
+            }
+
             Marca marca = marcaServ.findById(id);
 
             if (marca == null) {

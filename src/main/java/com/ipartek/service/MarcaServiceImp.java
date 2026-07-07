@@ -24,6 +24,11 @@ public class MarcaServiceImp implements MarcaService {
 	public Marca findById(Long id) {
 		return marcaRepo.findById(id).orElse(null);
 	}
+
+	@Override
+	public List<Marca> findByNombreContainingIgnoreCase(String nombre) {
+		return marcaRepo.findByNombreContainingIgnoreCase(nombre);
+	}
 	
 	@Override
 	public Marca save(Marca marca) {

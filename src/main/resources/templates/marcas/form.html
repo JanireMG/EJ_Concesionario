@@ -13,11 +13,18 @@
 
     <div class="login-container">
 
-        <h1 th:text="${marca.id} == null ? 'Crear Marca' : 'Editar Marca'">
-            Formulario Marca
-        </h1>
+        <div th:if="${session.usuario == null or !#strings.equalsIgnoreCase(session.usuario.role,'ADMIN')}">
+            <p class="error">No tienes permisos para crear o editar marcas.</p>
+            <div class="form-actions">
+                <a class="btn link" th:href="@{/marcas}">Volver a Marcas</a>
+            </div>
+        </div>
 
-        <form th:action="@{/marcas/save}" th:object="${marca}" method="post">
+        <div th:if="${session.usuario != null and #strings.equalsIgnoreCase(session.usuario.role,'ADMIN')}">
+
+            <h1 th:text="${marca.id} == null ? 'Crear Marca' : 'Editar Marca'">Formulario Marca</h1>
+
+            <form th:action="@{/marcas/save}" th:object="${marca}" method="post">
 
             <input type="hidden" th:field="*{id}">
 

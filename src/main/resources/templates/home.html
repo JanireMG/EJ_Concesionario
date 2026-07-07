@@ -1,56 +1,56 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-<meta charset="UTF-8" />
-<title>Home</title>
-<link rel="stylesheet" th:href="@{/styles/styles.css}">
-<style>
-.tabs {
-	display: flex;
-	gap: 12px;
-	margin-bottom: 18px
-}
+	<meta charset="UTF-8" />
+	<title>Home</title>
+	<link rel="stylesheet" th:href="@{/styles/styles.css}">
+	<style>
+		.tabs {
+			display: flex;
+			gap: 12px;
+			margin-bottom: 18px
+		}
 
-.tabs a {
-	padding: 8px 12px;
-	border-radius: 8px;
-	background: #e3f2fd;
-	color: #0d47a1;
-	text-decoration: none;
-	font-weight: bold
-}
+		.tabs a {
+			padding: 8px 12px;
+			border-radius: 8px;
+			background: #e3f2fd;
+			color: #0d47a1;
+			text-decoration: none;
+			font-weight: bold
+		}
 
-.tabs a.active {
-	background: #1565c0;
-	color: white
-}
+		.tabs a.active {
+			background: #1565c0;
+			color: white
+		}
 
-.small-muted {
-	font-size: 13px;
-	color: #666;
-	margin-bottom: 12px
-}
-</style>
+		.small-muted {
+			font-size: 13px;
+			color: #666;
+			margin-bottom: 12px
+		}
+	</style>
 </head>
+
 <body>
 	<div class="login-container">
 		<div class="home-header">
-			<h1
-				th:text="${usuario != null} ? 'Bienvenido, ' + ${usuario.username} : 'Bienvenido'">Bienvenido/a</h1>
+			<h1 th:text="${usuario != null} ? 'Bienvenido/a, ' + ${usuario.username} : 'Bienvenido/a'">Bienvenido/a</h1>
 			<a th:if="${usuario != null}" th:href="@{/logout}" class="btn link">Cerrar
 				sesión</a>
 		</div>
 
 		<div class="tabs">
-			<a th:href="@{/home}" class="active">Inicio</a> <a
-				th:href="@{/coches}">Coches</a> <a th:href="@{/marcas}">Marcas</a>
+			<a th:href="@{/home}" class="active">Inicio</a> <a th:href="@{/coches}">Coches</a> <a
+				th:href="@{/marcas}">Marcas</a> <a th:href="@{/backup}">Backup</a>
 		</div>
 
 		<p class="small-muted">En este panel puedes navegar a las
 			secciones de Coches y Marcas.</p>
 
-		<div
-			th:if="${usuario != null and #strings.equalsIgnoreCase(usuario.role, 'ADMIN')}">
+		<div th:if="${usuario != null and #strings.equalsIgnoreCase(usuario.role, 'ADMIN')}">
 			<h2>Administración de usuarios</h2>
 			<p class="small-muted">Ver y gestionar todos los usuarios
 				registrados</p>
@@ -69,13 +69,11 @@
 						<td th:text="${u.id}">1</td>
 						<td th:text="${u.username}">user</td>
 						<td th:text="${u.role}">USUARIO</td>
-						<td><a th:href="@{'/usuarios/' + ${u.id} + '/set/ADMIN'}"
-							class="btn">Hacer ADMIN</a> <a
-							th:href="@{'/usuarios/' + ${u.id} + '/set/USUARIO'}" class="btn">Hacer
-								USUARIO</a> <a
-							th:href="@{'/usuarios/' + ${u.id} + '/set/BLOQUEADO'}"
-							class="btn">Bloquear</a> <a
-							th:href="@{'/usuarios/' + ${u.id} + '/set/BANEADO'}" class="btn">Banear</a>
+						<td><a th:href="@{'/usuarios/' + ${u.id} + '/set/ADMIN'}" class="btn">Hacer ADMIN</a> <a
+								th:href="@{'/usuarios/' + ${u.id} + '/set/USUARIO'}" class="btn">Hacer
+								USUARIO</a> <a th:href="@{'/usuarios/' + ${u.id} + '/set/BLOQUEADO'}"
+								class="btn">Bloquear</a> <a th:href="@{'/usuarios/' + ${u.id} + '/set/BANEADO'}"
+								class="btn">Banear</a>
 						</td>
 					</tr>
 				</tbody>
@@ -84,13 +82,13 @@
 
 		<div th:if="${usuario == null or (usuario != null and !#strings.equalsIgnoreCase(usuario.role,'ADMIN'))}">
 
-    <h2>🚗 Vehículo destacado</h2>
+			<h2>Vehículo destacado</h2>
 
-    <p class="small-muted">
-        Descubre uno de los modelos más populares de nuestro catálogo.
-    </p>
+			<p class="small-muted">
+				Descubre uno de los modelos más populares de nuestro catálogo.
+			</p>
 
-    <div style="background:white;
+			<div style="background:white;
                 border-radius:15px;
                 padding:20px;
                 box-shadow:0 6px 15px rgba(0,0,0,.15);
@@ -98,38 +96,36 @@
                 max-width:700px;
                 text-align:center;">
 
-        <img th:src="@{/img/audi-a3.jpg}"
-             alt="Audi A3"
-             style="width:100%;
+				<img th:src="@{/img/audi-a3.jpg}" alt="Audi A3" style="width:100%;
                     border-radius:10px;
                     margin-bottom:20px;">
 
-        <h2 style="color:#1565c0;">Audi A3</h2>
+				<h2 style="color:#1565c0;">Audi A3</h2>
 
-        <p><strong>Matrícula:</strong> 4442DDD</p>
-        <p><strong>Potencia:</strong> 150 CV</p>
-        <p><strong>Precio:</strong> 37.990 €</p>
+				<p><strong>Matrícula:</strong> 4442DDD</p>
+				<p><strong>Potencia:</strong> 150 CV</p>
+				<p><strong>Precio:</strong> 37.990 €</p>
 
-        <p class="small-muted">
-            Elegancia, tecnología y rendimiento en un compacto premium.
-            El Audi A3 es una de las opciones favoritas de nuestros clientes.
-        </p>
+				<p class="small-muted">
+					Elegancia, tecnología y rendimiento en un compacto premium.
+					El Audi A3 es una de las opciones favoritas de nuestros clientes.
+				</p>
 
-    </div>
+			</div>
 
-    <div class="form-actions">
-        <a class="btn" th:href="@{/coches}">
-            🚗 Ver Coches
-        </a>
+			<div class="form-actions">
+				<a class="btn" th:href="@{/coches}">
+					🚗 Ver Coches
+				</a>
 
-        <a class="btn" th:href="@{/marcas}">
-            🏷️ Ver Marcas
-        </a>
-    </div>
+				<a class="btn" th:href="@{/marcas}">
+					🏷️ Ver Marcas
+				</a>
+			</div>
 
-</div>
+		</div>
 	</div>
 
-	</div>
 </body>
+
 </html>

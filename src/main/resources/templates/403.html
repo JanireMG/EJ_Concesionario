@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Acceso denegado</title>
+    <link rel="stylesheet" th:href="@{/styles/styles.css}">
+    <style>
+        .center-box{max-width:720px;margin:60px auto;text-align:center}
+        .code{font-size:72px;font-weight:800;color:var(--primary-600)}
+        .msg{font-size:18px;margin-top:8px}
+    </style>
+</head>
+<body>
+    <div class="login-container center-box">
+        <div class="code">403</div>
+        <h1>Acceso denegado</h1>
+        <p class="msg">No tienes permisos suficientes para acceder a esta página.</p>
+        <div class="form-actions">
+            <a class="btn link" th:href="@{/home}">Volver a inicio</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Backup - Import/Export CSV</title>
+    <link rel="stylesheet" th:href="@{/styles/styles.css}">
+</head>
+
+<body>
+
+    <h1 class="titulo">Concesionario</h1>
+
+    <div class="login-container">
+
+        <h1>Importar / Exportar CSV</h1>
+
+        <p th:if="${success}" th:text="${success}" class="success"></p>
+        <p th:if="${error}" th:text="${error}" class="error"></p>
+
+        <div style="display:flex;gap:24px;flex-wrap:wrap">
+
+            <div style="flex:1;min-width:280px">
+                <h3>Exportar</h3>
+                <p>Selecciona la entidad a exportar y descarga un CSV.</p>
+                <div class="form-actions">
+                    <a class="btn" th:href="@{/backup/export(entity='coches')}">Exportar Coches</a>
+                    <a class="btn" th:href="@{/backup/export(entity='marcas')}">Exportar Marcas</a>
+                </div>
+            </div>
+
+            <div style="flex:1;min-width:280px">
+                <h3>Importar</h3>
+                <p>Sube un CSV con el formato correcto. Las columnas se describen en la exportación.</p>
+
+                <form th:action="@{/backup/import}" method="post" enctype="multipart/form-data">
+                    <label for="entity">Entidad</label>
+                    <select id="entity" name="entity">
+                        <option value="coches">Coches</option>
+                        <option value="marcas">Marcas</option>
+                    </select>
+
+                    <label for="file">Fichero CSV</label>
+                    <input type="file" id="file" name="file" accept=".csv">
+
+                    <button class="btn" type="submit">Importar</button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="form-actions" style="margin-top:18px">
+            <a class="btn link" th:href="@{/home}">Volver al inicio </a>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
