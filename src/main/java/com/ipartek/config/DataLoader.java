@@ -18,7 +18,7 @@ public class DataLoader implements CommandLineRunner {
         Usuario adminExistente = usuarioServ.findByUsername("admin");
         
         if (adminExistente == null) {
-            // Crear nuevo admin
+         
             Usuario u = new Usuario();
             u.setUsername("admin");
             u.setPassword("admin");
@@ -26,8 +26,8 @@ public class DataLoader implements CommandLineRunner {
             usuarioServ.save(u);
             System.out.println("✅ Default admin user created: admin/admin");
         } else if (adminExistente.getPassword() != null && !adminExistente.getPassword().startsWith("$2a$")) {
-            // Admin existe pero contraseña no está hasheada. Actualizar con hash BCrypt
-            adminExistente.setPassword("admin"); // Service lo hasheará automáticamente
+        
+            adminExistente.setPassword("admin");
             adminExistente.setRole("ADMIN");
             usuarioServ.save(adminExistente);
             System.out.println("✅ Admin user password updated with BCrypt");

@@ -22,49 +22,59 @@ public class JwtRequestFilter extends OncePerRequestFilter {
 
     @Autowired
     private JwtUtil jwtUtil;
-   
+
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getServletPath();
-        // Solo aplicar filtro JWT a rutas /api/v1/** (excepto /api/v1/auth)
-        // Las rutas MVC se manejan con sesión, no JWT
-        return !path.startsWith("/api/v1") ||
-               path.startsWith("/api/v1/auth") ||
-               path.startsWith("/swagger-ui") ||
-               path.startsWith("/v3/api-docs") ||
-               path.startsWith("/api-docs") ||
-               path.startsWith("/swagger-resources") ||
-               path.startsWith("/webjars") ||
-               path.equals("/") ||
-               path.equals("/login") ||
-               path.equals("/register") ||
-               path.equals("/logout");
 
+        // SOLO API JWT
+        return !path.startsWith("/api/v1");
     }
-   
+
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
+    protected void doFilterInternal(HttpServletRequest request,
+                                    HttpServletResponse response,
+                                    FilterChain chain)
             throws ServletException, IOException {
 
         final String authHeader = request.getHeader("Authorization");
 
-        if (authHeader != null && authHeader.startsWith("Bearer ")) {
-            String token = authHeader.substring(7);
+        System.out.println("JWT filter: " + request.getRequestURI());
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            chain.doFilter(request, response);
+            return;
+        }
 
+        String token = authHeader.substring(7);
+
+        try {
             if (jwtUtil.isTokenValid(token)) {
+
                 Claims claims = jwtUtil.extractClaims(token);
+
                 String username = claims.getSubject();
                 String rol = claims.get("rol", String.class);
 
-                List<GrantedAuthority> authorities = List.of(new SimpleGrantedAuthority("ROLE_" + rol));
+                List<GrantedAuthority> authorities =
+                        List.of(new SimpleGrantedAuthority("ROLE_" + rol));
+
                 UsernamePasswordAuthenticationToken auth =
-                        new UsernamePasswordAuthenticationToken(username, null, authorities);
+                        new UsernamePasswordAuthenticationToken(
+                                username,
+                                null,
+                                authorities
+                        );
 
                 SecurityContextHolder.getContext().setAuthentication(auth);
+
             } else {
                 response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                 return;
             }
+
+        } catch (Exception e) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            return;
         }
 
         chain.doFilter(request, response);

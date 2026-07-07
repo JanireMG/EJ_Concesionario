@@ -1,13 +1,14 @@
 package com.ipartek.controller.mvc;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
-import java.util.List;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -45,15 +46,13 @@ public class LoginController {
 			}
 
 			u.setPassword(null);
-			// Crear Authentication y almacenarlo en el SecurityContext para que Spring Security
-			// considere al usuario como autenticado en las siguientes peticiones
 			List<GrantedAuthority> authorities = List.of(new SimpleGrantedAuthority("ROLE_" + u.getRole()));
 			UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(u.getUsername(), null, authorities);
 			SecurityContextHolder.getContext().setAuthentication(auth);
-			// Guardar usuario en sesión (usado por la aplicación) y también asegurar el contexto de seguridad
+
 			session.setAttribute("usuario", u);
 			session.setAttribute("SPRING_SECURITY_CONTEXT", SecurityContextHolder.getContext());
-			// Redirigir según rol: ADMIN -> /home (panel admin), otros -> /marcas
+
 			if (u.getRole() != null && "ADMIN".equalsIgnoreCase(u.getRole())) {
 				return "redirect:/home";
 			}

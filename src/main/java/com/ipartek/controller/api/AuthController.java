@@ -32,7 +32,6 @@ public class AuthController {
     @Autowired
     private JwtUtil jwtUtil;
 
-    // Simple login endpoint. Returns 200 with user (without password) or 401.
     @PostMapping("/login")
     @Operation(summary = "Login con credenciales", description = "Valida usuario y contraseña, devuelve JWT token")
     @ApiResponses(value = {
