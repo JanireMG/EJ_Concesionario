@@ -27,7 +27,6 @@ public class JwtRequestFilter extends OncePerRequestFilter {
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getServletPath();
 
-        // SOLO API JWT
         return !path.startsWith("/api/v1");
     }
 
@@ -40,6 +39,7 @@ public class JwtRequestFilter extends OncePerRequestFilter {
         final String authHeader = request.getHeader("Authorization");
 
         System.out.println("JWT filter: " + request.getRequestURI());
+        System.out.println("Authorization header present: " + (authHeader == null ? "null" : authHeader.substring(0, Math.min(20, authHeader.length()))));
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             chain.doFilter(request, response);
             return;

@@ -1,4 +1,4 @@
-# E001_Concesionario
+# Ejercicio Concesionario
 
 Aplicación web desarrollada con **Spring Boot** para la gestión de un concesionario de vehículos. Permite administrar coches, marcas y usuarios mediante una interfaz web y una API REST protegida con autenticación JWT.
 
@@ -75,25 +75,25 @@ src/main/resources/application.properties
 
 ## Ejecución
 
-1. Clonar el repositorio.
+1 . Clonar el repositorio.
 
 ```bash
 git clone <URL_DEL_REPOSITORIO>
 ```
 
-2. Acceder al proyecto.
+2 . Acceder al proyecto.
 
 ```bash
 cd E001_Concesionario
 ```
 
-3. Compilar.
+3 . Compilar.
 
 ```bash
 mvn clean install
 ```
 
-4. Ejecutar.
+4 . Ejecutar.
 
 ```bash
 mvn spring-boot:run
@@ -119,12 +119,46 @@ La aplicación dispone de endpoints REST para la gestión de:
 
 Estos endpoints pueden consumirse desde aplicaciones externas utilizando autenticación JWT.
 
+## Obtener Token
+Se puede obtener de 2 maneras: 
+
+- Petición curl:
+
+curl -v -X POST -H "Content-Type: application/json" -d "{\"username\":\"admin\",\"password\":\"admin\"}" "http://localhost:8080/api/v1/auth/login"
+
+Si las credenciales son correctas, el servidor devolverá un token JWT similar al siguiente:
+
+{
+  "token": "eyJhbGciOiJIUzI1NiJ9..."
+}
+
+- Petición POST al endpoint de autenticación:
+
+Cabeceras:
+
+Content-Type: application/json
+
+Cuerpo de la petición:
+
+{
+  "username": "admin",
+  "password": "admin"
+}
+
+![POST](src/main/resources/static/img/POST-Auth.png)
+
+## Utilizar Token
+
+Incluye el token recibido en la cabecera Authorize.
+
+![Authorize](src/main/resources/static/img/Auth.png)
+
 
 ## Licencia
 
 MIT License
 
-Copyright (c) 2026 [Tu Nombre]
+Copyright (c) 2026 [Janire]
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

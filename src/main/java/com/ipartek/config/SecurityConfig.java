@@ -8,6 +8,7 @@ import org.springframework.core.annotation.Order;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -31,8 +32,10 @@ public class SecurityConfig {
 
 		http.securityMatcher("/api/v1/**").csrf(csrf -> csrf.disable())
 				.sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-				.authorizeHttpRequests(
-						auth -> auth.requestMatchers("/api/v1/auth/**").permitAll().anyRequest().authenticated())
+				.authorizeHttpRequests(auth -> auth
+						.requestMatchers("/api/v1/auth/**").permitAll()
+						.requestMatchers(HttpMethod.GET, "/api/v1/coches/**").permitAll()
+						.anyRequest().authenticated())
 				.addFilterBefore(jwtRequestFilter, UsernamePasswordAuthenticationFilter.class);
 
 		return http.build();
@@ -44,7 +47,7 @@ public class SecurityConfig {
 		http
 		.authenticationProvider(authenticationProvider(null))
 		.csrf(csrf -> csrf.disable())
-		// Allow static resources and public pages; protect backup endpoints for ADMIN
+
 		.authorizeHttpRequests(auth -> auth
 			.requestMatchers(
 				"/",
@@ -55,7 +58,12 @@ public class SecurityConfig {
 				"/images/**",
 				"/js/**",
 				"/webjars/**",
-				"/favicon.ico"
+				"/favicon.ico",
+				"/v3/api-docs/**",
+				"/swagger-ui/**",
+				"/swagger-ui.html",
+				"/swagger-ui/index.html",
+				"/v3/api-docs.yaml"
 			).permitAll()
 			.requestMatchers("/backup/**").hasRole("ADMIN")
 			.anyRequest().authenticated()
@@ -66,9 +74,9 @@ public class SecurityConfig {
 							.loginProcessingUrl("/perform_login")
 							.permitAll()
 						)
-	        .logout(logout -> logout.logoutSuccessUrl("/login?logout"));
+			.logout(logout -> logout.logoutSuccessUrl("/login?logout"));
 
-	    return http.build();
+		return http.build();
 	}
 
 	@Bean
@@ -88,7 +96,7 @@ public class SecurityConfig {
 			}
 
 			return org.springframework.security.core.userdetails.User.withUsername(u.getUsername())
-					.password(u.getPassword()).authorities("ROLE_" + u.getRole()) // 👈 FIX IMPORTANTE
+					.password(u.getPassword()).authorities("ROLE_" + u.getRole()) 
 					.build();
 		};
 	}

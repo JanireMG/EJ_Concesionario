@@ -1,6 +1,8 @@
 package com.ipartek.controller.api;
 
 import java.util.Map;
+import jakarta.validation.Valid;
+import org.springframework.validation.annotation.Validated;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -24,6 +26,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 @RestController
 @RequestMapping("/api/v1/auth")
 @Tag(name = "Auth", description = "Autenticación y autorización")
+@Validated
 public class AuthController {
 
     @Autowired
@@ -41,13 +44,15 @@ public class AuthController {
         @ApiResponse(responseCode = "401", description = "Credenciales inválidas"),
         @ApiResponse(responseCode = "500", description = "Error interno del servidor")
     })
-    public ResponseEntity<?> login(@RequestBody Map<String, String> creds) {
+    public ResponseEntity<?> login(@Valid @RequestBody com.ipartek.dto.AuthRequest creds) {
         try {
-            String username = creds.get("username");
-            String password = creds.get("password");
+            String username = creds.getUsername();
+            String password = creds.getPassword();
+
             if (username == null || password == null) {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("username and password required");
             }
+
             Usuario u = usuarioServ.validateCredentials(username, password);
             if (u == null) {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials");
@@ -74,10 +79,11 @@ public class AuthController {
         @ApiResponse(responseCode = "400", description = "Datos inválidos o usuario ya existe"),
         @ApiResponse(responseCode = "500", description = "Error interno del servidor")
     })
-    public ResponseEntity<?> register(@RequestBody Map<String, String> body) {
+    public ResponseEntity<?> register(@Valid @RequestBody com.ipartek.dto.AuthRequest body) {
         try {
-            String username = body.get("username");
-            String password = body.get("password");
+            String username = body.getUsername();
+            String password = body.getPassword();
+
             if (username == null || username.isBlank() || password == null || password.isBlank()) {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("username and password required");
             }
@@ -88,8 +94,8 @@ public class AuthController {
 
             Usuario u = new Usuario();
             u.setUsername(username);
-            u.setPassword(password); 
-            u.setRole("USUARIO"); 
+            u.setPassword(password);
+            u.setRole("USUARIO");
 
             Usuario saved = usuarioServ.save(u);
             saved.setPassword(null);
